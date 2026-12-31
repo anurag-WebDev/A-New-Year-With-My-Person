@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6f263d">
+  <meta name="description" content="Happy New Year 2027, Majhi Byko — a letter of love, gratitude, and forever.">
+  <title>2027 Is Ours — Majhi Byko, Majha Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper:#faf6f2; --cream:#fffdfa; --cream-alt:#f7eee8;
+      --ink:#3e3335; --muted:#7b6b6b; --maroon:#70283f; --maroon-dark:#552033;
+      --maroon-soft:#965b6b; --gold:#b18a58; --line:rgba(112,40,63,.16);
+      --shadow:0 14px 38px rgba(65,39,43,.075);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--ink); font-family:"DM Sans",sans-serif; line-height:1.88;
+      background:
+        radial-gradient(ellipse at 50% -5%,rgba(112,40,63,.065),transparent 40rem),
+        radial-gradient(circle at 0% 40%,rgba(177,138,88,.05),transparent 25rem),
+        var(--paper);
+    }
+    .wrap { width:min(810px,calc(100% - 34px)); margin:0 auto; }
+    .hero {
+      min-height:80vh; display:grid; place-items:center; padding:78px 0 62px;
+      text-align:center; position:relative; overflow:hidden; color:#fff8f1;
+      background:linear-gradient(145deg,#622239 0%,#783349 52%,#552033 100%);
+      border-radius:0 0 42px 42px;
+    }
+    .hero:before,.hero:after {
+      content:""; position:absolute; border:1px solid rgba(244,222,190,.16);
+      border-radius:50%; width:min(85vw,720px); aspect-ratio:1; left:50%; top:50%;
+      transform:translate(-50%,-44%); pointer-events:none;
+    }
+    .hero:after { width:min(67vw,560px); border-color:rgba(255,248,241,.13); }
+    .hero-inner { max-width:720px; position:relative; z-index:1; padding:0 10px; }
+    .pill {
+      display:inline-block; padding:8px 17px; border:1px solid rgba(255,244,230,.36);
+      border-radius:999px; color:#f6e5d1; background:rgba(255,255,255,.055);
+      font-size:.7rem; letter-spacing:.18em; text-transform:uppercase;
+    }
+    h1,h2,h3 { font-family:"Playfair Display",Georgia,serif; font-weight:600; }
+    h1 { font-size:clamp(2.7rem,8.5vw,5.5rem); line-height:1.05; letter-spacing:-.04em; margin:26px 0 20px; }
+    .hero p { color:#f0dfd7; font-size:1.05rem; max-width:570px; margin:0 auto; }
+    .hero-date { margin-top:29px; color:#f2d8b1; font-size:.88rem; font-weight:700; letter-spacing:.2em; }
+    .hero-heart { color:#f0c7ce; font-size:1.65rem; margin-top:17px; }
+    .scroll { margin-top:38px; color:#e0c8c6; text-transform:uppercase; letter-spacing:.16em; font-size:.68rem; }
+    .scroll span { display:block; font-size:1.2rem; margin-top:5px; color:#f2d8b1; }
+    main { padding:46px 0 76px; }
+    .letter {
+      position:relative; overflow:hidden; padding:clamp(26px,6vw,56px);
+      margin:0 auto 22px; border:1px solid rgba(112,40,63,.12);
+      border-radius:25px; background:rgba(255,253,250,.98); box-shadow:var(--shadow);
+    }
+    .letter:nth-of-type(even) { background:rgba(247,238,232,.96); }
+    .letter:before {
+      content:""; position:absolute; width:210px; height:210px; border-radius:50%;
+      right:-145px; top:-155px; pointer-events:none;
+      background:radial-gradient(circle,rgba(112,40,63,.06),transparent 70%);
+    }
+    .chapter-no {
+      position:absolute; top:18px; right:22px; width:36px; height:36px; display:grid; place-items:center;
+      border:1px solid rgba(112,40,63,.19); border-radius:50%; color:rgba(112,40,63,.55);
+      font-family:"Playfair Display",Georgia,serif; font-size:.95rem;
+    }
+    .eyebrow { color:var(--maroon); text-transform:uppercase; letter-spacing:.17em; font-size:.68rem; font-weight:700; margin:0 48px 12px 0; }
+    h3 { font-size:clamp(1.5rem,4.4vw,2.2rem); line-height:1.25; color:var(--maroon-dark); margin:0 0 23px; }
+    .copy { position:relative; z-index:1; }
+    .copy p { margin:0 0 19px; color:#463b3c; }
+    .copy p:last-child { margin-bottom:0; }
+    .greeting { color:var(--maroon-dark); font-size:clamp(1.9rem,5vw,2.7rem); line-height:1.2; margin:0 0 24px; }
+    .tribute { font-family:"Playfair Display",Georgia,serif; font-size:1.22rem; color:var(--maroon-dark) !important; }
+    .support-lines { padding:22px 24px; background:#f2e6df; border-radius:17px; color:var(--maroon-dark) !important; }
+    .deity-line { text-align:center; font-family:"Playfair Display",Georgia,serif; font-size:1.55rem; color:var(--maroon) !important; }
+    .playful-line { text-align:center; font-family:"Playfair Display",Georgia,serif; font-size:1.28rem; color:var(--maroon-soft) !important; }
+    .love-small { text-align:center; font-family:"Playfair Display",Georgia,serif; font-size:1.4rem; color:var(--maroon) !important; }
+    .year-statement {
+      margin:30px 0 !important; padding:24px; text-align:center; border-radius:18px;
+      background:linear-gradient(135deg,#6c263e,#552033); color:#fff8f1 !important;
+      font-family:"Playfair Display",Georgia,serif; font-size:clamp(1.45rem,4.4vw,2rem);
+    }
+    .promise-block { padding:21px 23px; border-left:3px solid var(--maroon); background:#f3e9e3; border-radius:0 15px 15px 0; }
+    .future-highlight {
+      padding:24px; border:1px solid rgba(112,40,63,.2); border-radius:18px;
+      background:#f1e4dd; color:var(--maroon-dark) !important;
+    }
+    .dreams-highlight { color:var(--maroon-dark) !important; }
+    .smile-highlight {
+      padding:24px; margin:28px 0 !important; text-align:center; background:#f4e9e2;
+      border:1px solid rgba(112,40,63,.14); border-radius:18px;
+      color:var(--maroon-dark) !important; font-family:"Playfair Display",Georgia,serif; font-size:1.12rem;
+    }
+    .married-highlight {
+      padding:25px 22px; margin:28px 0 !important; text-align:center;
+      background:linear-gradient(135deg,#6f263e,#552033); color:#fff8f1 !important;
+      border-radius:20px; font-family:"Playfair Display",Georgia,serif;
+      font-size:clamp(1.45rem,4.6vw,2rem); line-height:1.5;
+      box-shadow:0 12px 28px rgba(85,32,51,.12);
+    }
+    .quiet-wish { text-align:center; color:var(--maroon) !important; font-family:"Playfair Display",Georgia,serif; font-size:1.3rem; }
+    .family-highlight { text-align:center; padding:22px; background:#f2e7df; border-radius:16px; color:var(--maroon-dark) !important; }
+    .newyear-highlight { text-align:center; color:var(--maroon-dark) !important; font-family:"Playfair Display",Georgia,serif; font-size:clamp(1.65rem,5vw,2.25rem); }
+    .moon-love { text-align:center; color:var(--maroon) !important; font-family:"Playfair Display",Georgia,serif; font-size:1.55rem; }
+    .forever-promise { text-align:center; color:var(--maroon-dark) !important; font-weight:700; }
+    .daily-promise { padding:25px; margin:28px 0 !important; background:#f2e7df; border-radius:18px; color:#493539 !important; }
+    .signature { text-align:center; color:var(--maroon-dark) !important; font-family:"Playfair Display",Georgia,serif; font-size:1.3rem; }
+    .forever-line { text-align:center; color:var(--maroon) !important; font-family:"Playfair Display",Georgia,serif; font-size:1.4rem; }
+    .blessing-line { text-align:center; color:#6f5259 !important; }
+    .final-line {
+      text-align:center; margin:32px auto 0 !important; padding:29px 20px;
+      background:linear-gradient(135deg,#6f263e,#552033); color:#fff8f1 !important;
+      border-radius:20px; font-family:"Playfair Display",Georgia,serif;
+      font-size:clamp(1.5rem,4.8vw,2.2rem); line-height:1.45;
+    }
+    .closing { text-align:center; border-color:rgba(112,40,63,.2); }
+    footer { text-align:center; color:#8c7b78; padding:0 18px 34px; font-size:.76rem; }
+    @media(max-width:560px) {
+      .hero { min-height:76vh; padding:65px 0 52px; border-radius:0 0 28px 28px; }
+      main { padding-top:28px; }
+      .letter { border-radius:20px; padding:26px 22px; }
+      body { line-height:1.82; }
+      .chapter-no { top:15px; right:16px; width:32px; height:32px; }
+      .support-lines,.promise-block,.future-highlight,.smile-highlight,.daily-promise { padding:19px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  
+    .memory-gallery {
+      margin: 28px auto 0;
+      padding: clamp(22px, 5vw, 42px);
+      border: 1px solid rgba(112,40,63,.13);
+      border-radius: 24px;
+      background: rgba(255,253,250,.97);
+      box-shadow: var(--shadow);
+    }
+    .memory-gallery .gallery-eyebrow {
+      color: var(--maroon);
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      font-size: .68rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 10px;
+    }
+    .memory-gallery h2 {
+      margin: 0 0 12px;
+      color: var(--maroon-dark);
+      text-align: center;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+    .memory-gallery .gallery-intro {
+      color: var(--muted);
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto 26px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .gallery-grid figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 17px;
+      border: 1px solid rgba(112,40,63,.12);
+      background: #efe6df;
+      box-shadow: 0 8px 22px rgba(65,39,43,.07);
+    }
+    .gallery-grid img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: #efe6df;
+    }
+    .gallery-grid figcaption {
+      padding: 12px 10px;
+      text-align: center;
+      color: var(--maroon-dark);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: .98rem;
+      line-height: 1.35;
+      background: #fffaf6;
+    }
+    @media(max-width: 650px) {
+      .memory-gallery { padding: 24px 18px; border-radius: 20px; }
+      .gallery-grid { grid-template-columns: 1fr; gap: 16px; max-width: 420px; margin: 0 auto; }
+      .gallery-grid figure { border-radius: 18px; }
+      .gallery-grid figcaption { font-size: 1.05rem; padding: 13px; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner wrap">
+      <span class="pill">A New Year · A New Beginning · A Forever</span>
+      <h1>2027 Is Ours,<br>Majhi Byko</h1>
+      <p>A little promise for the woman who became my answer to every prayer — for every day, every dream, and every tomorrow.</p>
+      <div class="hero-date">HAPPY NEW YEAR · 2027</div>
+      <div class="hero-heart">♡</div>
+      <div class="scroll">A letter for my beautiful wife<span>↓</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <section class="letter opening" id="chapter-1">
+      <div class="chapter-no">01</div>
+      <p class="eyebrow">My Favourite Person</p>
+      <h3>The person who became my home, my calm, and my everything</h3>
+      <div class="copy">
+        <h2 class="greeting">Hey My Beautiful  Wife</h2>
+<p class="tribute">The most beautiful, kind , purest,loving, caring person god has given me.</p>
+<p class="support-lines">My support system , my answer to every prayers, my lifeline, my light, the calmness to my chaos, my queen, my sunshine, my partner , my best friend, my everything.</p>
+<p class="deity-line">Majhi laxmi, saraswati ani Devi.</p>
+<p class="playful-line">Ani finally majhi shembadi</p>
+<p class="love-small">I love you so much !</p>
+<p>Thank you for coming in my life</p>
+<p>Tu tya vele la ali jevha mala saglyat jast mjhe person chi garaj hoti ani tu yeun te sagle purn kel.</p>
+      </div>
+    </section>
+    
+    <section class="letter" id="chapter-2">
+      <div class="chapter-no">02</div>
+      <p class="eyebrow">2026 Gave Me You</p>
+      <h3>A year I will carry in my heart forever</h3>
+      <div class="copy">
+        <p class="year-statement">Mi ha year 2026 kadhi visarnar nai</p>
+<p class="promise-block">Hya year ni mala mjhe saglyat important person dila<br>
+Jo majha ahe<br>
+Jo majha vr agadi maana pasun prem karto<br>
+Ani toh ata kayam ch majha sobat rahanrey<br>
+Mi hya sathi universe ani swami na agadi maana pasun thank you bolto<br>
+Ani promise karto ki mi nehmi majhya person la japun thevil, jo hath dharla ahe, toh kayam ch tasach dharun rahil, ekdum ghat, kiti hi kahi hi hou , tila ektey padu denar nai, kayam ch ticha sobat thambil.<br>
+Mi tula jevha bhetlelo tevha tu khup different phase mdhe hoti , ani mi tevha tharavlele jevha prnt tula mi normal nai kart toh prnt mi tula sodnar nai ani hya saglya mdhe mala kadhi tujhe vr prem zal he mla kalale nai ani mi purn pane tujha zalo ani ha pravas mjhe sathi khup special zala.</p>
+<p>Tula maiti tujhe mule mjhey madhe khup saare positive changes ale ahet ani mi tya sathi khup happy ahe</p>
+<p>Mi je ata ahe mi tya vr khup prem karto ani mla te khup jast aavdatey<br>
+Ani he sagle purnpane tujhe mule zalay</p>
+<p>Hya year mjhe sathi khup chan hota<br>
+Last ch je months hotey tyat mla te bhetley je mi kdhe imagine pn nvhtey kel<br>
+Mjhe je ashakya hotey te shakya kel swami ni<br>
+Ani mla te del je ata mi kayam japun thevil</p>
+<p class="promise-block">Ani ata mala maiti ahe<br>
+Mi ata pudhey sagle changle karil ani already hovyala pn lagle ahe karan mjhe sobat ata asa person ahe jo mala kayam ch support karnar ani mjhe sobat rahnar</p>
+      </div>
+    </section>
+    
+    <section class="letter" id="chapter-3">
+      <div class="chapter-no">03</div>
+      <p class="eyebrow">Our 2027 Begins</p>
+      <h3>The year we become husband and wife, partners, and each other&#x27;s home</h3>
+      <div class="copy">
+        <p>Mi next year sathi khup kahi plan karun theveley<br>
+Main tr saglyat jast important manjey aple lagne , jevha apan formally ektre husband wife , partners, hakachi byko ani mi tujha Aho mhnun sobat yeu.</p>
+<p class="future-highlight">Toh moment saglyat best asel aple 2027 mdhle ani tevha pasun aple pravas suru hoil ani toh khup enjoy karu ya , ektre , hasat khelat, eikmikana roj navayani prem karun , eikmikana roj navayani samjun gheu, kahi hi hou de ektre sagle karu , happy rahu ani sagyalna happy theu ani mhatavachey roj eikmikanche navayani premat padu.</p>
+      </div>
+    </section>
+    
+    <section class="letter" id="chapter-4">
+      <div class="chapter-no">04</div>
+      <p class="eyebrow">Your Dreams, Your Smile</p>
+      <h3>I want you to live every part of the life you dream of</h3>
+      <div class="copy">
+        <p class="dreams-highlight">Mla hya new year mdhe he haave ahe ki tu tujhi life purn pane jaag, tula kay haave te kar , be the bacha you are, tu je manat tharvaley ahe te sagle kar, tujhe je kahi dreams ahet te sagle achieve kar, tula ek mulgi mhnun je haavey te sagle mala sang mi te purn karin, tujhe sobat kayam ch every step la thambin ani tujhe sobat tuje sagle dreams jagil. Tu kasli kalji karu nakos, mi ahe tujhe sobat kayam ch ani fktey tujhach ahe.</p>
+<p class="smile-highlight">Tujhe chehra vr ch jo haasa ahe na toh mala khup aavdato , jevha tu hastes na , toh shan mjhe sathi agadi goad asto ani mala tula nehmi toh shan jagtana bgchey astey agadi jawalun purn maana ni , mla te khup aavdatey ani mi te aayush bhar karil , kayam chey.<br>
+Tuji smile hi mjhi priority ahe , forever , mi nehmi ti thevnar ahe ani tula nehmi majha forever bacha banvun thevnar ahe , udya apla baby hoil bt tri tu mjhe pehla baal rahashil ani tich kalji rahil .</p>
+      </div>
+    </section>
+    
+    <section class="letter" id="chapter-5">
+      <div class="chapter-no">05</div>
+      <p class="eyebrow">The Wedding We Will Live</p>
+      <h3>A day filled with love, laughter, dancing, and both our families</h3>
+      <div class="copy">
+        <p>Tujhe lagne badal je kahi icha ahet , te sagle purn karuya, mala aple lagne ekdum maana ni enjoy kelala haave ahe , sagle hasat, sagle enjoy krt ani main manjey apan eikmikan sobat romantically jawal asun enjoy kart, aple best moments jagat, dance kart, gaane mhnt, sagylana hasvat, aple parents smile kart, sonal, vinu ani aarti agadi happily enjoy krt ani apan sagle milun ek new family mhnun ektre .</p>
+<p class="married-highlight">Apan sagle moments happily jaguya , aplya sathi hya new year agadi mast asnar ahe, agadi happy, agadi maana srkha, apan je kahi plan keley apan te sagle krnr ahot ani ektre yenar ahot forever sathi , ani ek sundar pravas suru karnar ahot , tu Byko mi tujha Navra ❤️<br>
+Kayam <br>
+Ani apla jo prem ahe ha every year every month every day every hour every minute ani every second asach vadat jail ani kayam ch asach rahil<br>
+Apan khup japun thevuya ani kayam ch sobat rahuya.</p>
+      </div>
+    </section>
+    
+    <section class="letter" id="chapter-6">
+      <div class="chapter-no">06</div>
+      <p class="eyebrow">A Year of Us</p>
+      <h3>Happy, smiling, healthy, together — making every wish come true</h3>
+      <div class="copy">
+        <p class="quiet-wish">Bas mla hech haave ahe mjhe new year mdhe</p>
+<p class="family-highlight">Tu mi apli family , happy , smiling, healthy, together ani sagle maantale ghosti purn kart .</p>
+      </div>
+    </section>
+    
+    <section class="letter" id="chapter-7">
+      <div class="chapter-no">07</div>
+      <p class="eyebrow">Happy New Year, Majhi Byko</p>
+      <h3>My love, my bacha, my baal, my forever</h3>
+      <div class="copy">
+        <p class="newyear-highlight">Happy New Year 2027 majhi Byko .</p>
+<p class="moon-love">I love you to the moon and back . ❤️</p>
+<p class="forever-promise">I will always hold you tight no matter what.</p>
+<p class="daily-promise">Mi tula nehmi mjhe mandit tujhe dokk tekvun zopvil ani tujhe Dokya Varun hath firvun tujhi sagle stress dur  karil ani tujhe forehead vr kiss kelya shivay mjhe diwas nai suru krnr .<br>
+Ani roj ratri tula mjhe mithit geun zopil , majha bacha , majha baal, majha prem, majhi lifeline.</p>
+<p class="quiet-wish">Bas itkach .</p>
+      </div>
+    </section>
+    
+    <section class="letter closing" id="chapter-8">
+      <div class="chapter-no">08</div>
+      <p class="eyebrow">Forever Yours</p>
+      <h3>Aaj hi udya hi ani kayam chey</h3>
+      <div class="copy">
+        <p class="signature">Yours truly<br>
+Anu<br>
+Forever yours !!</p>
+<p class="forever-line">Aaj hi udya hi ani kayam chey</p>
+<p class="blessing-line">Apli story swami ni lihley ahe ani te kayam aplya pathi shi ahet apan sagle agadi chan karu ani chan sansar karuya .</p>
+<p class="final-line">2027 is ours , for us , we will live every moment , together, happily ever after and forever.</p>
+      </div>
+    </section>
+    
+  
+    <section class="memory-gallery" aria-labelledby="memory-gallery-title">
+      <p class="gallery-eyebrow">A few moments to keep</p>
+      <h2 id="memory-gallery-title">Our Little Memories ❤️</h2>
+      <p class="gallery-intro">Every picture holds a little piece of our story. These are moments I want to keep close, always.</p>
+      <div class="gallery-grid">
+        <figure>
+          <img src="images/our-memory-1.webp" alt="A full-length photograph of the two of us together beneath festive lights" loading="lazy">
+          <figcaption>One beautiful evening</figcaption>
+        </figure>
+        <figure>
+          <img src="images/our-memory-2.webp" alt="A happy selfie of the two of us sitting together at a cafe" loading="lazy">
+          <figcaption>My favourite company</figcaption>
+        </figure>
+        <figure>
+          <img src="images/our-memory-3.webp" alt="A mirror photograph of the two of us together" loading="lazy">
+          <figcaption>Just us, making memories</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+  <footer>Made with love, gratitude, and forever in mind. ❤️</footer>
+  <script data-goatcounter="https://anurag-webdev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
